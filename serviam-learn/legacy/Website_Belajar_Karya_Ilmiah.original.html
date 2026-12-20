@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Serviam Learn — Karya Ilmiah | Bahasa Indonesia Kelas XI</title>
+<style>
+:root{
+  --navy:#0b2559; --navy2:#143b84; --sky:#7cc4f5; --sky2:#e3f2fd; --white:#fff;
+  --green:#0e8a4b; --green2:#19a862; --mint:#e4f6ec;
+  --bg:#f4f9fd; --text:#1b2b4b; --muted:#5d6e8c; --line:#dce8f4; --red:#d64550; --redbg:#fdecee;
+  --r:22px; --sh:0 10px 30px rgba(11,37,89,.09);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Plus Jakarta Sans","Segoe UI",system-ui,-apple-system,Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.65;overflow-x:hidden}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer}
+.wrap{max-width:1140px;margin:auto;padding:0 20px}
+h1,h2,h3,h4{color:var(--navy);line-height:1.25}
+
+/* NAV */
+header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.9);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:66px;max-width:1240px;margin:auto;padding:0 16px;gap:12px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;color:var(--navy);background:none;border:0;text-align:left}
+.logo i{display:grid;place-items:center;width:40px;height:40px;border-radius:13px;background:linear-gradient(135deg,var(--navy),var(--green));font-style:normal;font-size:20px;transition:transform .35s}
+.logo:hover i{transform:rotate(-12deg) scale(1.08)}
+.logo small{display:block;font-size:10px;letter-spacing:.12em;color:var(--green);line-height:1}
+.menu{display:flex;gap:2px}
+.menu button{border:0;background:none;padding:8px 10px;border-radius:12px;font-size:13.5px;font-weight:600;color:var(--muted);transition:.3s}
+.menu button:hover{background:var(--sky2);color:var(--navy)}
+.menu button.on{background:var(--navy);color:#fff}
+.menu button span{display:none}
+.burger{display:none;border:0;background:var(--sky2);width:42px;height:42px;border-radius:13px;font-size:20px}
+#bar{height:3px;background:linear-gradient(90deg,var(--green),var(--sky));width:0;transition:width .6s}
+
+/* PAGES */
+.page{display:none;padding:34px 0 70px;min-height:72vh}
+.page.on{display:block;animation:page .55s ease both}
+@keyframes page{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.rv{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+.rv.in{opacity:1;transform:none}
+.head{text-align:center;max-width:680px;margin:0 auto 32px}
+.tag{display:inline-block;background:var(--mint);color:var(--green);font-weight:700;font-size:12px;letter-spacing:.1em;padding:6px 14px;border-radius:99px;text-transform:uppercase}
+.head h2{font-size:clamp(25px,4vw,36px);margin:12px 0 8px}
+.head p{color:var(--muted)}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:99px;padding:12px 24px;font-weight:700;background:var(--navy);color:#fff;text-decoration:none;position:relative;overflow:hidden;transition:transform .25s,box-shadow .25s,background .25s;min-height:46px}
+.btn:hover{transform:translateY(-3px);box-shadow:0 10px 22px rgba(11,37,89,.25)}
+.btn:active{transform:scale(.96)}
+.btn.g{background:var(--green)}
+.btn.o{background:#fff;color:var(--navy);box-shadow:inset 0 0 0 2px var(--line)}
+.btn:disabled{opacity:.4;cursor:not-allowed;transform:none;box-shadow:none}
+.rip{position:absolute;border-radius:50%;background:rgba(255,255,255,.4);transform:scale(0);animation:rip .6s ease-out;pointer-events:none}
+@keyframes rip{to{transform:scale(3);opacity:0}}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:24px;box-shadow:var(--sh)}
+.hov{transition:transform .35s,box-shadow .35s,border-color .35s}
+.hov:hover{transform:translateY(-7px);box-shadow:0 18px 38px rgba(11,37,89,.15);border-color:var(--sky)}
+.grid{display:grid;gap:18px}
+.g2{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}
+
+/* HERO */
+.hero{position:relative;background:linear-gradient(135deg,var(--navy) 0%,var(--navy2) 55%,var(--green) 130%);border-radius:34px;color:#fff;padding:52px 46px;display:grid;grid-template-columns:1.15fr .85fr;gap:26px;align-items:center;overflow:hidden}
+.hero h1{color:#fff;font-size:clamp(32px,5.2vw,54px);margin:16px 0}
+.hero h1 em{font-style:normal;background:linear-gradient(90deg,var(--sky),#7ee2ad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:#d6e6fb;font-size:17px;margin-bottom:26px}
+.hero .tag{background:rgba(255,255,255,.14);color:#fff}
+.hero .btn.g{background:var(--green2)}
+.acts{display:flex;gap:12px;flex-wrap:wrap}
+.blob{position:absolute;border-radius:50%;filter:blur(3px);opacity:.22;animation:float 9s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-18px)}}
+.art{position:relative;z-index:1}
+.art svg{width:100%;max-width:380px;display:block;margin:auto}
+.fl{animation:float 5s ease-in-out infinite}
+.chip{position:absolute;background:#fff;color:var(--navy);font-weight:700;font-size:13px;border-radius:16px;padding:9px 14px;box-shadow:0 10px 24px rgba(0,0,0,.2);animation:float 6s ease-in-out infinite}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:22px 0 46px}
+.stat{text-align:center;padding:16px 8px}
+.stat b{display:block;font-size:28px;color:var(--green);line-height:1.2}
+.stat span{font-size:12.5px;color:var(--muted)}
+.path{cursor:pointer;text-align:left;position:relative}
+.path .ic{font-size:30px;width:56px;height:56px;display:grid;place-items:center;border-radius:17px;background:var(--sky2);margin-bottom:12px;transition:transform .4s}
+.path:hover .ic{transform:rotate(-10deg) scale(1.12);background:var(--mint)}
+.path h4{margin-bottom:4px}.path p{font-size:13.5px;color:var(--muted);line-height:1.5}
+.path .ok{position:absolute;top:16px;right:16px;background:var(--green);color:#fff;width:27px;height:27px;border-radius:50%;display:grid;place-items:center;font-size:14px;opacity:0;transform:scale(0);transition:.4s}
+.path.done .ok{opacity:1;transform:none}
+
+/* MATERI */
+.tabs{display:flex;gap:9px;overflow-x:auto;padding:4px 2px 16px;scrollbar-width:thin}
+.tabs button{flex:none;border:1px solid var(--line);background:#fff;border-radius:99px;padding:10px 17px;font-weight:600;font-size:14px;transition:.3s}
+.tabs button:hover{border-color:var(--sky);transform:translateY(-2px)}
+.tabs button.on{background:var(--green);border-color:var(--green);color:#fff}
+.les{display:none}.les.on{display:block;animation:page .5s both}
+.split{display:grid;grid-template-columns:1.25fr .75fr;gap:28px;align-items:center}
+.split svg{width:100%;max-width:310px;display:block;margin:auto}
+.les h3{font-size:23px;margin-bottom:10px}
+.les p+p{margin-top:10px}
+.life{background:linear-gradient(120deg,var(--mint),var(--sky2));border-radius:18px;padding:18px 20px;margin-top:20px;border-left:5px solid var(--green)}
+.life b{color:var(--green);display:block;margin-bottom:4px}
+.flip{perspective:900px;min-height:180px;border:0;background:none;text-align:center;display:block;width:100%}
+.flip>div{position:relative;height:100%;min-height:180px;transform-style:preserve-3d;transition:transform .7s}
+.flip.f>div{transform:rotateY(180deg)}
+.flip .s{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:20px;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:16px;gap:6px}
+.flip .a{background:#fff;border:1px solid var(--line);box-shadow:var(--sh)}
+.flip .b{background:var(--navy);color:#fff;transform:rotateY(180deg);font-size:13.5px;line-height:1.5}
+.flip .e{font-size:42px}.flip .a b{color:var(--navy)}.flip .a small{color:var(--muted);font-size:11.5px}
+details{background:#fff;border:1px solid var(--line);border-radius:17px;margin-top:11px;transition:.3s}
+details[open]{border-color:var(--green);box-shadow:var(--sh)}
+summary{padding:14px 18px;font-weight:700;color:var(--navy);cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:10px}
+summary::after{content:"+";color:var(--green);font-size:20px;line-height:1;transition:transform .3s}
+details[open] summary::after{transform:rotate(45deg)}
+details div{padding:0 18px 16px;font-size:14.5px}
+.ex{background:var(--bg);border-radius:12px;padding:10px 13px;margin-top:8px;font-style:italic;font-size:14px}
+table{width:100%;border-collapse:separate;border-spacing:0;border:1px solid var(--line);border-radius:16px;overflow:hidden;font-size:14px;background:#fff;margin-top:16px}
+th{background:var(--navy);color:#fff;text-align:left;padding:11px}
+td{padding:11px;border-top:1px solid var(--line);vertical-align:top}
+tbody tr{transition:background .25s}tbody tr:hover{background:var(--sky2)}
+.steps{display:grid;gap:12px;margin-top:18px}
+.step{display:flex;gap:14px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:17px;padding:14px;transition:.3s}
+.step:hover{transform:translateX(7px);border-color:var(--green)}
+.step i{flex:none;width:39px;height:39px;border-radius:50%;background:linear-gradient(135deg,var(--navy),var(--green));color:#fff;display:grid;place-items:center;font-style:normal;font-weight:800}
+.step b{color:var(--navy);display:block}.step span{font-size:14px;color:var(--muted)}
+.lnav{display:flex;justify-content:space-between;gap:10px;margin-top:26px}
+
+/* VIDEO */
+.vid{padding:0;overflow:hidden;text-align:left}
+.thumb{position:relative;aspect-ratio:16/9;width:100%;border:0;display:grid;place-items:center;background:linear-gradient(135deg,var(--navy),var(--green));overflow:hidden}
+.thumb .em{font-size:58px}
+.thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.vid:hover .thumb img{transform:scale(1.07)}
+.play{position:absolute;width:58px;height:58px;border-radius:50%;background:rgba(255,255,255,.95);color:var(--green);display:grid;place-items:center;font-size:23px;padding-left:4px;animation:pulse 2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(255,255,255,.7)}100%{box-shadow:0 0 0 18px rgba(255,255,255,0)}}
+.vid .in2{padding:15px 17px 18px}.vid h4{font-size:15.5px}.vid p{font-size:13px;color:var(--muted);margin:5px 0 10px}
+.vid a{font-size:13px;font-weight:700;color:var(--green)}
+.modal{position:fixed;inset:0;z-index:90;background:rgba(5,16,42,.82);display:none;place-items:center;padding:16px}
+.modal.on{display:grid;animation:fade .35s}
+@keyframes fade{from{opacity:0}}
+.mbox{background:#fff;border-radius:22px;width:min(900px,100%);padding:14px}
+.mbox iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:14px;background:#000;display:block}
+.mbox .row{display:flex;gap:10px;justify-content:space-between;align-items:center;margin-top:12px;flex-wrap:wrap}
+.mbox small{display:block;color:var(--muted);margin-top:9px;font-size:12.5px}
+
+/* SIMULASI */
+.game{max-width:780px;margin:auto}
+.gp{display:none}.gp.on{display:block;animation:page .45s both}
+.slots{display:grid;gap:9px;margin:16px 0}
+.slot{border:2px dashed var(--line);border-radius:14px;min-height:48px;display:flex;align-items:center;gap:12px;padding:7px 13px;color:var(--muted);font-size:14px;transition:.3s}
+.slot.full{border-style:solid;border-color:var(--green);background:var(--mint);color:var(--navy);font-weight:700;animation:pop .4s}
+@keyframes pop{50%{transform:scale(1.025)}}
+.pool{display:flex;flex-wrap:wrap;gap:9px}
+.tok{border:1px solid var(--sky);background:var(--sky2);color:var(--navy);border-radius:13px;padding:10px 14px;font-weight:600;font-size:14px;transition:.25s}
+.tok:hover{transform:translateY(-3px) rotate(-1.5deg)}
+.shake{animation:shake .4s}
+@keyframes shake{25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+.msg{margin-top:14px;border-radius:14px;padding:12px 15px;font-size:14px;display:none}
+.msg.ok{display:block;background:var(--mint);color:#075c32}
+.msg.no{display:block;background:var(--redbg);color:#8f2029}
+.big{min-height:145px;display:grid;place-items:center;text-align:center;background:linear-gradient(135deg,var(--sky2),var(--mint));border-radius:20px;padding:22px;font-size:clamp(17px,2.5vw,21px);font-weight:600;color:var(--navy);margin:16px 0}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.form{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+.form label{font-size:13px;font-weight:700;color:var(--navy);display:grid;gap:5px}
+input[type=text],textarea{border:2px solid var(--line);border-radius:13px;padding:11px 13px;background:#fff;outline:none;transition:.3s;width:100%;font-weight:400}
+input[type=text]:focus,textarea:focus{border-color:var(--green);box-shadow:0 0 0 4px var(--mint)}
+.out{margin-top:16px;background:var(--navy);color:#fff;border-radius:16px;padding:18px;min-height:64px;overflow-wrap:anywhere}
+
+/* LATIHAN & KUIS */
+.list{max-width:780px;margin:auto;display:grid;gap:16px}
+.opt{display:flex;gap:12px;align-items:center;width:100%;text-align:left;background:#fff;border:2px solid var(--line);border-radius:15px;padding:12px 14px;margin-top:10px;transition:.25s;min-height:50px}
+.opt:hover:not(:disabled){border-color:var(--sky);transform:translateX(5px)}
+.opt:disabled{cursor:default}
+.opt i{flex:none;width:30px;height:30px;border-radius:10px;background:var(--sky2);display:grid;place-items:center;font-style:normal;font-weight:800;color:var(--navy);transition:.25s}
+.opt.sel{border-color:var(--navy);background:var(--sky2)}.opt.sel i{background:var(--navy);color:#fff}
+.opt.right{border-color:var(--green);background:var(--mint)}.opt.wrong{border-color:var(--red);background:var(--redbg)}
+.fill{display:flex;gap:10px;margin-top:12px}
+.num{font-size:12px;font-weight:800;color:var(--green);letter-spacing:.1em}
+.q{font-weight:700;color:var(--navy);margin-top:4px}
+.center{text-align:center}
+.qtop{display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:700;color:var(--muted)}
+.prog{height:9px;background:var(--sky2);border-radius:9px;overflow:hidden;margin:9px 0 18px}
+.prog b{display:block;height:100%;background:linear-gradient(90deg,var(--green),var(--sky));transition:width .5s}
+.dots{display:flex;flex-wrap:wrap;gap:7px;justify-content:center;margin-top:20px}
+.dots button{width:36px;height:36px;border-radius:11px;border:2px solid var(--line);background:#fff;font-size:12.5px;font-weight:700;transition:.25s}
+.dots button.f{background:var(--mint);border-color:var(--green)}
+.dots button.c{background:var(--navy);border-color:var(--navy);color:#fff}
+.qnav{display:flex;justify-content:space-between;gap:10px;margin-top:20px}
+.ring{width:190px;height:190px;border-radius:50%;margin:20px auto;display:grid;place-items:center;background:conic-gradient(var(--green) calc(var(--p)*1%),var(--sky2) 0)}
+.ring div{width:154px;height:154px;border-radius:50%;background:#fff;display:grid;place-content:center;text-align:center}
+.ring b{font-size:52px;color:var(--navy);line-height:1}
+.exp{margin-top:12px;background:var(--bg);border-radius:14px;padding:12px 14px;font-size:14px;border-left:4px solid var(--sky)}
+.pill{display:inline-block;font-size:11.5px;font-weight:800;border-radius:99px;padding:3px 10px;margin-left:8px;letter-spacing:0}
+.pill.ok{background:var(--mint);color:var(--green)}.pill.no{background:var(--redbg);color:var(--red)}
+
+/* REFLEKSI */
+.moods{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:14px}
+.mood{border:2px solid var(--line);background:#fff;border-radius:17px;padding:13px 4px;font-size:12px;font-weight:600;transition:.3s}
+.mood span{display:block;font-size:36px;transition:transform .35s}
+.mood:hover span{transform:scale(1.25) rotate(8deg)}
+.mood.on{border-color:var(--green);background:var(--mint)}
+.check{display:flex;gap:12px;align-items:flex-start;padding:11px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.check input{width:23px;height:23px;accent-color:var(--green);flex:none;margin-top:2px}
+
+footer{background:var(--navy);color:#b9cdee;text-align:center;padding:30px 20px calc(30px + env(safe-area-inset-bottom));font-size:13px}
+footer b{color:#fff;font-size:16px;letter-spacing:.25em}
+.toast{position:fixed;left:50%;bottom:26px;z-index:99;transform:translate(-50%,120px);opacity:0;background:var(--navy);color:#fff;padding:11px 20px;border-radius:99px;font-size:14px;font-weight:600;transition:.45s;pointer-events:none;width:max-content;max-width:90%}
+.toast.on{transform:translate(-50%,0);opacity:1}
+.cf{position:fixed;top:-15px;z-index:95;width:10px;height:15px;border-radius:3px;pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(105vh) rotate(720deg)}}
+
+@media(max-width:1150px){
+  .burger{display:block}
+  .menu{position:absolute;top:69px;left:12px;right:12px;background:#fff;border:1px solid var(--line);border-radius:20px;padding:10px;display:grid;grid-template-columns:1fr 1fr;gap:6px;box-shadow:var(--sh);opacity:0;visibility:hidden;transform:translateY(-10px);transition:.3s}
+  .menu.open{opacity:1;visibility:visible;transform:none}
+  .menu button{text-align:left;padding:12px;font-size:14px}
+  .menu button span{display:inline;margin-right:7px}
+}
+@media(max-width:860px){
+  .hero{grid-template-columns:1fr;padding:34px 22px;border-radius:26px}
+  .split{grid-template-columns:1fr}
+  .g3,.g4{grid-template-columns:repeat(2,1fr)}
+  .stats{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:560px){
+  .wrap{padding:0 14px}
+  .g2,.g3{grid-template-columns:1fr}
+  .g4{grid-template-columns:1fr 1fr;gap:11px}
+  .card{padding:18px}.vid{padding:0}
+  .path{padding:15px}
+  .form,.duo{grid-template-columns:1fr}
+  .moods{grid-template-columns:1fr 1fr}
+  .fill{flex-direction:column}
+  .chip{font-size:11.5px;padding:7px 10px}
+  table{font-size:12.5px}th,td{padding:8px 6px}
+  .qnav .btn,.lnav .btn{padding:11px 15px;font-size:14px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <button class="logo" data-go="beranda"><i>🎓</i><span><small>SERVIAM</small>Learn</span></button>
+    <nav class="menu" id="menu">
+      <button data-go="beranda"><span>🏠</span>Beranda</button>
+      <button data-go="materi"><span>📖</span>Materi</button>
+      <button data-go="video"><span>🎬</span>Video</button>
+      <button data-go="simulasi"><span>🎮</span>Simulasi</button>
+      <button data-go="latihan"><span>✏️</span>Latihan</button>
+      <button data-go="kuis"><span>🏆</span>Kuis</button>
+      <button data-go="pembahasan"><span>💡</span>Pembahasan</button>
+      <button data-go="refleksi"><span>🌱</span>Refleksi</button>
+    </nav>
+    <button class="burger" id="burger" aria-label="Buka menu">☰</button>
+  </div>
+  <div id="bar"></div>
+</header>
+
+<main class="wrap">
+
+<!-- BERANDA -->
+<section class="page" id="p-beranda">
+  <div class="hero">
+    <div class="blob" style="width:260px;height:260px;background:var(--sky);top:-90px;right:-60px"></div>
+    <div class="blob" style="width:200px;height:200px;background:#35d488;bottom:-90px;left:-50px;animation-delay:-4s"></div>
+    <div style="position:relative;z-index:1">
+      <span class="tag">Bahasa Indonesia · Kelas XI</span>
+      <h1>Jadi Peneliti Muda lewat <em>Karya Ilmiah</em></h1>
+      <p>Berawal dari rasa penasaran, berakhir jadi tulisan yang keren. Yuk, belajar dengan cara yang seru: baca, tonton, main, lalu uji kemampuanmu!</p>
+      <div class="acts">
+        <button class="btn g" data-go="materi">🚀 Mulai Belajar</button>
+        <button class="btn o" data-go="kuis">🏆 Langsung Kuis</button>
+      </div>
+    </div>
+    <div class="art">
+      <svg viewBox="0 0 360 320" aria-hidden="true">
+        <circle cx="180" cy="165" r="135" fill="#fff" opacity=".08"/>
+        <g class="fl">
+          <rect x="92" y="55" width="176" height="225" rx="20" fill="#fff"/>
+          <rect x="120" y="92" width="100" height="14" rx="7" fill="#0b2559"/>
+          <rect x="120" y="124" width="122" height="9" rx="4.5" fill="#cfe6f8"/>
+          <rect x="120" y="145" width="105" height="9" rx="4.5" fill="#cfe6f8"/>
+          <rect x="120" y="215" width="23" height="36" rx="6" fill="#7cc4f5"/>
+          <rect x="153" y="190" width="23" height="61" rx="6" fill="#143b84"/>
+          <rect x="186" y="171" width="23" height="80" rx="6" fill="#19a862"/>
+        </g>
+        <g class="fl" style="animation-delay:-2s">
+          <circle cx="263" cy="220" r="48" fill="#e3f2fd" fill-opacity=".7" stroke="#19a862" stroke-width="13"/>
+          <path d="M297 256l36 38" stroke="#19a862" stroke-width="18" stroke-linecap="round"/>
+        </g>
+      </svg>
+      <div class="chip" style="top:4%;left:0">💡 Ide</div>
+      <div class="chip" style="top:42%;right:0;animation-delay:-2s">📊 Data</div>
+      <div class="chip" style="bottom:3%;left:6%;animation-delay:-4s">✅ Fakta</div>
+    </div>
+  </div>
+
+  <div class="stats">
+    <div class="card stat rv"><b data-count="6">0</b><span>Topik materi</span></div>
+    <div class="card stat rv"><b data-count="6">0</b><span>Video pembelajaran</span></div>
+    <div class="card stat rv"><b data-count="3">0</b><span>Simulasi interaktif</span></div>
+    <div class="card stat rv"><b data-count="15">0</b><span>Soal kuis</span></div>
+  </div>
+
+  <div class="head rv"><span class="tag">Peta Belajar</span><h2>Mau mulai dari mana?</h2><p>Progresmu: <b id="progTxt"></b>. Tanda centang muncul setelah kamu menyelesaikan suatu bagian.</p></div>
+  <div class="grid g4" id="paths"></div>
+
+  <div class="card rv" style="margin-top:32px">
+    <h3>🎯 Setelah belajar di sini, kamu bisa:</h3>
+    <div class="grid g2" style="margin-top:14px;gap:10px">
+      <div>✅ Menjelaskan pengertian dan ciri karya ilmiah</div>
+      <div>✅ Membedakan jenis-jenis karya ilmiah</div>
+      <div>✅ Menganalisis sistematika karya ilmiah</div>
+      <div>✅ Memakai kaidah kebahasaan ilmiah</div>
+      <div>✅ Menulis kutipan dan daftar pustaka</div>
+      <div>✅ Merancang karya ilmiah sederhana</div>
+    </div>
+  </div>
+</section>
+
+<!-- MATERI -->
+<section class="page" id="p-materi">
+  <div class="head"><span class="tag">📖 Materi</span><h2>Kenalan sama Karya Ilmiah</h2><p>Ada 6 topik singkat. Buka satu per satu, ya!</p></div>
+  <div class="tabs" id="tabs"></div>
+
+  <div class="les" data-title="1. Pengertian">
+    <div class="card">
+      <div class="split">
+        <div>
+          <h3>Apa itu karya ilmiah?</h3>
+          <p><b>Karya ilmiah</b> adalah tulisan yang membahas suatu masalah berdasarkan <b>fakta, data, atau hasil penelitian</b>, disusun secara <b>sistematis</b>, dan memakai <b>bahasa baku</b>.</p>
+          <p>Gampangnya begini: kamu <b>penasaran</b> → kamu <b>cari tahu</b> dengan cara yang benar → kamu <b>tuliskan</b> supaya orang lain bisa paham dan mengecek kebenarannya.</p>
+        </div>
+        <svg viewBox="0 0 300 250" aria-hidden="true">
+          <circle cx="150" cy="125" r="118" fill="#e3f2fd"/>
+          <g class="fl"><circle cx="150" cy="95" r="58" fill="#0b2559"/><rect x="124" y="148" width="52" height="42" rx="12" fill="#19a862"/><text x="150" y="119" font-size="72" text-anchor="middle" fill="#fff" font-weight="800">?</text></g>
+          <text x="55" y="210" font-size="42">🔬</text><text x="215" y="210" font-size="42">📚</text><text x="235" y="65" font-size="34">✨</text>
+        </svg>
+      </div>
+      <div class="life"><b>🌍 Contoh sehari-hari</b>Kamu merasa sering mengantuk di jam pertama. “Apakah teman-temanku juga begitu? Ada hubungannya dengan main HP sampai malam?” Kamu menyebar angket ke 60 siswa, mengolah jawabannya, lalu menulis hasilnya. Selamat, itu sudah cikal bakal karya ilmiah!</div>
+    </div>
+  </div>
+
+  <div class="les" data-title="2. Ciri-ciri">
+    <h3 class="center">6 ciri karya ilmiah</h3>
+    <p class="center" style="color:var(--muted);margin-bottom:18px">Ketuk kartunya untuk membalik 👇</p>
+    <div class="grid g3" id="flips"></div>
+    <div class="life"><b>🌍 Contoh sehari-hari</b>“Kantin kita kotor banget!” itu <b>opini</b>. “Dari 10 hari pengamatan, sampah plastik di kantin rata-rata 7 kg per hari” itu <b>fakta berbasis data</b>. Karya ilmiah memakai yang kedua.</div>
+  </div>
+
+  <div class="les" data-title="3. Jenis-jenis">
+    <div class="card">
+      <h3>Jenis-jenis karya ilmiah</h3>
+      <p>Ketuk tiap jenis untuk melihat penjelasan dan contoh judulnya.</p>
+      <details open><summary>📝 Artikel ilmiah</summary><div>Tulisan ringkas berisi hasil penelitian atau kajian, biasanya terbit di jurnal atau majalah ilmiah.<div class="ex">“Pengaruh Durasi Tidur terhadap Konsentrasi Belajar Siswa SMA”</div></div></details>
+      <details><summary>🗣️ Makalah</summary><div>Tulisan tentang suatu topik yang disajikan dalam seminar, diskusi, atau sebagai tugas sekolah.<div class="ex">“Peran Bahasa Indonesia di Era Media Sosial”</div></div></details>
+      <details><summary>🔎 Laporan penelitian</summary><div>Laporan lengkap tentang proses dan hasil suatu penelitian.<div class="ex">“Laporan Uji Kualitas Air Keran di Lingkungan Sekolah”</div></div></details>
+      <details><summary>📋 Proposal penelitian</summary><div>Rencana penelitian yang diajukan <b>sebelum</b> penelitian dilakukan.<div class="ex">“Proposal Penelitian Pemanfaatan Kulit Pisang sebagai Pupuk Cair”</div></div></details>
+      <details><summary>🌐 Karya ilmiah populer</summary><div>Berbasis fakta, tetapi disampaikan dengan bahasa yang lebih santai untuk masyarakat umum.<div class="ex">“Kenapa Kita Susah Berhenti Scroll Video Pendek?”</div></div></details>
+      <details><summary>🎓 Skripsi, tesis, disertasi</summary><div>Karya ilmiah untuk menyelesaikan pendidikan tinggi: skripsi (S1), tesis (S2), dan disertasi (S3).<div class="ex">Kelak kamu akan bertemu mereka saat kuliah 😉</div></div></details>
+      <div class="life"><b>🌍 Contoh sehari-hari</b>Tim KIR mau meneliti sabun dari minyak jelantah. Sebelum mulai mereka menulis <b>proposal</b>, setelah selesai menulis <b>laporan penelitian</b>, lalu versi santainya untuk mading jadi <b>karya ilmiah populer</b>.</div>
+    </div>
+  </div>
+
+  <div class="les" data-title="4. Sistematika">
+    <div class="card">
+      <div class="split">
+        <div><h3>Sistematika (struktur)</h3><p>Anggap karya ilmiah seperti <b>membangun rumah</b>: ada pintu masuk, fondasi, proses membangun, isi rumah, dan atap penutup. Urutannya tidak boleh acak.</p></div>
+        <svg viewBox="0 0 300 250" aria-hidden="true">
+          <g class="fl"><path d="M150 15L280 95H20z" fill="#0e8a4b"/><text x="150" y="78" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">BAB V Penutup</text></g>
+          <rect x="45" y="101" width="210" height="34" rx="8" fill="#7cc4f5"/><text x="150" y="124" text-anchor="middle" fill="#0b2559" font-size="14" font-weight="700">BAB IV Hasil</text>
+          <rect x="45" y="140" width="210" height="34" rx="8" fill="#e3f2fd" stroke="#7cc4f5"/><text x="150" y="163" text-anchor="middle" fill="#0b2559" font-size="14" font-weight="700">BAB III Metode</text>
+          <rect x="45" y="179" width="210" height="34" rx="8" fill="#143b84"/><text x="150" y="202" text-anchor="middle" fill="#fff" font-size="14" font-weight="700">BAB II Landasan Teori</text>
+          <rect x="30" y="218" width="240" height="30" rx="8" fill="#0b2559"/><text x="150" y="239" text-anchor="middle" fill="#fff" font-size="14" font-weight="700">BAB I Pendahuluan</text>
+        </svg>
+      </div>
+      <details><summary>📄 Bagian awal</summary><div>Halaman judul, kata pengantar, abstrak, daftar isi.</div></details>
+      <details><summary>1️⃣ BAB I — Pendahuluan</summary><div>Latar belakang, rumusan masalah, tujuan, dan manfaat penelitian. Menjawab: <b>“Kenapa ini perlu diteliti?”</b></div></details>
+      <details><summary>2️⃣ BAB II — Landasan teori / kajian pustaka</summary><div>Teori dan penelitian terdahulu yang relevan, serta hipotesis bila ada. Menjawab: <b>“Apa kata para ahli?”</b></div></details>
+      <details><summary>3️⃣ BAB III — Metodologi penelitian</summary><div>Jenis penelitian, waktu dan tempat, populasi dan sampel, teknik pengumpulan dan analisis data. Menjawab: <b>“Bagaimana cara menelitinya?”</b></div></details>
+      <details><summary>4️⃣ BAB IV — Hasil dan pembahasan</summary><div>Data yang diperoleh (tabel, grafik) beserta analisisnya. Menjawab: <b>“Apa yang ditemukan dan apa artinya?”</b></div></details>
+      <details><summary>5️⃣ BAB V — Penutup</summary><div>Simpulan yang menjawab rumusan masalah, serta saran. Menjawab: <b>“Jadi, intinya apa?”</b></div></details>
+      <details><summary>📚 Bagian akhir</summary><div>Daftar pustaka dan lampiran (angket, foto, data mentah).</div></details>
+      <div class="life"><b>🌍 Contoh sehari-hari</b>Topik: <i>sampah di kantin</i>. Bab I: sampah kantin makin banyak. Bab II: teori pengelolaan sampah. Bab III: menimbang sampah selama 2 minggu. Bab IV: 60% ternyata gelas plastik. Bab V: sarankan program bawa tumbler.</div>
+    </div>
+  </div>
+
+  <div class="les" data-title="5. Kebahasaan & Sitasi">
+    <div class="card">
+      <h3>Kaidah kebahasaan</h3>
+      <table>
+        <thead><tr><th>Kaidah</th><th>❌ Kurang tepat</th><th>✅ Tepat</th></tr></thead>
+        <tbody>
+          <tr><td><b>Kata baku</b></td><td>analisa, resiko, praktek</td><td>analisis, risiko, praktik</td></tr>
+          <tr><td><b>Impersonal</b></td><td>Aku menyebar angket.</td><td>Angket disebarkan kepada responden.</td></tr>
+          <tr><td><b>Kalimat efektif</b></td><td>Banyak siswa-siswa yang terlambat.</td><td>Banyak siswa yang terlambat.</td></tr>
+          <tr><td><b>Makna denotatif</b></td><td>Nilai siswa terjun bebas.</td><td>Nilai siswa turun 15 poin.</td></tr>
+          <tr><td><b>Objektif</b></td><td>Menurutku ini keren banget.</td><td>Hasil uji menunjukkan peningkatan 20%.</td></tr>
+          <tr><td><b>Istilah teknis</b></td><td>orang yang isi angket</td><td>responden</td></tr>
+        </tbody>
+      </table>
+      <h3 style="margin-top:28px">Kutipan dan daftar pustaka</h3>
+      <details open><summary>💬 Kutipan langsung</summary><div>Menyalin kata-kata sumber persis, memakai tanda petik.<div class="ex">Menurut Keraf (2004: 3), “ … kalimat asli dari buku … ”</div></div></details>
+      <details><summary>🔁 Kutipan tidak langsung</summary><div>Menyampaikan ide sumber dengan kalimatmu sendiri, sumbernya <b>tetap</b> dicantumkan.<div class="ex">Komposisi yang baik menuntut penguasaan bahasa dan penalaran (Keraf, 2004).</div></div></details>
+      <details><summary>📚 Daftar pustaka</summary><div>Pola umum untuk buku: <b>Nama belakang, Nama depan. Tahun. <i>Judul Buku</i>. Kota: Penerbit.</b> Urutkan sesuai abjad.<div class="ex" style="font-style:normal">Keraf, Gorys. 2004. <i>Komposisi</i>. Ende: Nusa Indah.</div></div></details>
+      <div class="life"><b>🌍 Contoh sehari-hari</b>Kalau kamu repost karya orang di Instagram, kamu memberi <i>credit</i>. Sitasi itu versi ilmiahnya. Tanpa sitasi, kamu bisa dianggap melakukan <b>plagiarisme</b>. Termasuk kalau menyalin jawaban AI mentah-mentah!</div>
+    </div>
+  </div>
+
+  <div class="les" data-title="6. Langkah Menulis">
+    <div class="card">
+      <h3>7 langkah menulis karya ilmiah</h3>
+      <div class="steps">
+        <div class="step"><i>1</i><div><b>Pilih topik</b><span>Dekat denganmu dan bisa diteliti. Contoh: kebiasaan sarapan siswa.</span></div></div>
+        <div class="step"><i>2</i><div><b>Rumuskan masalah</b><span>Buat pertanyaan yang jelas. “Apakah sarapan berpengaruh terhadap konsentrasi belajar?”</span></div></div>
+        <div class="step"><i>3</i><div><b>Kumpulkan referensi</b><span>Buku, jurnal (Garuda, Google Scholar), situs resmi seperti BPS.</span></div></div>
+        <div class="step"><i>4</i><div><b>Susun kerangka</b><span>Tentukan isi tiap bab dalam bentuk poin-poin.</span></div></div>
+        <div class="step"><i>5</i><div><b>Kumpulkan dan olah data</b><span>Lewat observasi, wawancara, angket, atau eksperimen.</span></div></div>
+        <div class="step"><i>6</i><div><b>Tulis draf</b><span>Kembangkan kerangka menjadi paragraf, jangan lupa sitasi.</span></div></div>
+        <div class="step"><i>7</i><div><b>Sunting dan publikasikan</b><span>Cek ejaan (EYD Edisi V), minta masukan guru, lalu presentasikan.</span></div></div>
+      </div>
+      <div class="life"><b>🌍 Tips anti mentok</b>Lihat sekelilingmu dan lengkapi kalimat ini: <i>“Kenapa ya, di sekolahku … ?”</i> Sering kali, di situlah topik terbaikmu.</div>
+    </div>
+  </div>
+  <div class="lnav">
+    <button class="btn o" id="lPrev">← Sebelumnya</button>
+    <button class="btn g" id="lNext">Selanjutnya →</button>
+  </div>
+</section>
+
+<!-- VIDEO -->
+<section class="page" id="p-video">
+  <div class="head"><span class="tag">🎬 Video</span><h2>Nonton sambil belajar</h2><p>Pilih video dari YouTube. Perlu koneksi internet, ya.</p></div>
+  <div class="grid g3" id="vids"></div>
+  <div class="life" style="margin-top:26px"><b>📝 Tugas saat menonton</b>Catat 3 hal baru yang kamu temukan dan 1 hal yang masih membingungkan. Simpan untuk dibahas di kelas atau ditulis di halaman Refleksi.</div>
+</section>
+
+<!-- SIMULASI -->
+<section class="page" id="p-simulasi">
+  <div class="head"><span class="tag">🎮 Simulasi</span><h2>Belajar sambil main</h2><p>Tiga tantangan seru. Selesaikan semuanya!</p></div>
+  <div class="game">
+    <div class="tabs" id="gtabs">
+      <button class="on" data-g="0">🏗️ Susun Struktur</button>
+      <button data-g="1">🕵️ Detektif Fakta</button>
+      <button data-g="2">📚 Mesin Daftar Pustaka</button>
+    </div>
+    <div class="card gp on">
+      <h3>🏗️ Susun Struktur</h3><p>Ketuk bagian karya ilmiah sesuai urutan yang benar, dari awal sampai akhir.</p>
+      <div class="slots" id="slots"></div><div class="pool" id="pool"></div>
+      <div class="msg" id="m0"></div>
+      <div style="margin-top:16px"><button class="btn o" id="r0">↻ Acak ulang</button></div>
+    </div>
+    <div class="card gp">
+      <h3>🕵️ Detektif Fakta</h3><p>Layak masuk karya ilmiah sebagai fakta, atau cuma opini?</p>
+      <div class="qtop" style="margin-top:14px"><span id="dN"></span><span id="dS"></span></div>
+      <div class="big" id="dCard"></div>
+      <div class="duo" id="dBtns"><button class="btn g" data-a="1">✅ Fakta</button><button class="btn" data-a="0">💭 Opini</button></div>
+      <div class="msg" id="m1"></div>
+      <div style="margin-top:14px"><button class="btn o" id="dNext" hidden>Lanjut →</button></div>
+    </div>
+    <div class="card gp">
+      <h3>📚 Mesin Daftar Pustaka</h3><p>Isi data buku, lalu lihat daftar pustakanya tersusun otomatis.</p>
+      <div class="form">
+        <label>Nama depan penulis<input type="text" id="b1" placeholder="Gorys"></label>
+        <label>Nama belakang penulis<input type="text" id="b2" placeholder="Keraf"></label>
+        <label>Tahun terbit<input type="text" id="b3" placeholder="2004" inputmode="numeric"></label>
+        <label>Judul buku<input type="text" id="b4" placeholder="Komposisi"></label>
+        <label>Kota terbit<input type="text" id="b5" placeholder="Ende"></label>
+        <label>Penerbit<input type="text" id="b6" placeholder="Nusa Indah"></label>
+      </div>
+      <div class="out" id="bOut"></div>
+      <div class="acts" style="margin-top:14px">
+        <button class="btn o" id="bEx">✨ Isi contoh</button>
+        <button class="btn g" id="bCopy">📋 Salin</button>
+        <button class="btn o" id="bClr">🗑️ Kosongkan</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LATIHAN -->
+<section class="page" id="p-latihan">
+  <div class="head"><span class="tag">✏️ Latihan Soal</span><h2>Pemanasan dulu, yuk</h2><p>Tidak dinilai rapor. Boleh salah, boleh coba lagi.</p></div>
+  <div class="list" id="drills"></div>
+  <div class="center" style="margin-top:22px"><button class="btn o" id="drReset">↻ Ulangi semua latihan</button></div>
+</section>
+
+<!-- KUIS -->
+<section class="page" id="p-kuis">
+  <div class="head"><span class="tag">🏆 Kuis</span><h2>Saatnya unjuk kemampuan</h2><p>15 soal pilihan ganda dengan penilaian otomatis. KKM: 75.</p></div>
+  <div class="list" id="quiz"></div>
+</section>
+
+<!-- PEMBAHASAN -->
+<section class="page" id="p-pembahasan">
+  <div class="head"><span class="tag">💡 Pembahasan</span><h2>Pembahasan jawaban</h2><p>Salah itu bagian dari belajar. Yang penting tahu kenapa.</p></div>
+  <div class="list" id="review"></div>
+</section>
+
+<!-- REFLEKSI -->
+<section class="page" id="p-refleksi">
+  <div class="head"><span class="tag">🌱 Refleksi</span><h2>Bagaimana belajarmu hari ini?</h2><p>Jawab dengan jujur. Catatanmu tersimpan di perangkat ini.</p></div>
+  <div class="list">
+    <div class="card"><h4>1. Perasaanku setelah belajar</h4><div class="moods" id="moods"></div></div>
+    <div class="card"><h4>2. Aku sudah bisa…</h4><div id="checks"></div></div>
+    <div class="card"><h4>3. Hal paling menarik yang aku pelajari</h4><textarea id="t1" rows="3" style="margin-top:12px" placeholder="Ternyata…"></textarea></div>
+    <div class="card"><h4>4. Hal yang masih membingungkan</h4><textarea id="t2" rows="3" style="margin-top:12px" placeholder="Aku masih bingung soal…"></textarea></div>
+    <div class="card"><h4>5. Topik yang ingin aku teliti</h4><textarea id="t3" rows="3" style="margin-top:12px" placeholder="Kenapa ya, di sekolahku…"></textarea>
+      <div class="life"><b>💚 Semangat Serviam: “Aku mengabdi”</b>Bagaimana karya ilmiahmu nanti bisa bermanfaat bagi sesama?</div>
+      <textarea id="t4" rows="3" style="margin-top:12px" placeholder="Penelitianku bisa membantu…"></textarea>
+    </div>
+    <div class="acts" style="justify-content:center">
+      <button class="btn g" id="save">💾 Simpan refleksi</button>
+      <button class="btn" id="dl">⬇️ Unduh catatan</button>
+      <button class="btn o" id="clr">🗑️ Hapus</button>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer><b>SERVIAM</b><br>Serviam Learn · Bahasa Indonesia Kelas XI · Materi Karya Ilmiah</footer>
+
+<div class="modal" id="modal">
+  <div class="mbox">
+    <iframe id="frame" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+    <small>Video tidak muncul? Ketuk “Buka di YouTube”. Sebagian browser memblokir video saat file dibuka langsung dari perangkat.</small>
+    <div class="row"><a class="btn g" id="ytLink" target="_blank" rel="noopener">▶ Buka di YouTube</a><button class="btn o" id="mClose">✕ Tutup</button></div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const store={get(k,d){try{const v=localStorage.getItem('serviam_ki_'+k);return v?JSON.parse(v):d}catch(e){return d}},
+  set(k,v){try{localStorage.setItem('serviam_ki_'+k,JSON.stringify(v));return true}catch(e){return false}}};
+let done=store.get('done',{}), tt;
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2400)}
+function confetti(){const c=['#0b2559','#7cc4f5','#19a862','#0e8a4b','#f5c84c'];for(let i=0;i<70;i++){const e=document.createElement('i');e.className='cf';e.style.cssText=`left:${Math.random()*98}vw;background:${c[i%5]};animation-duration:${2+Math.random()*2}s;animation-delay:${Math.random()*.6}s`;document.body.appendChild(e);setTimeout(()=>e.remove(),5000)}}
+function shuffle(a){a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+
+/* progres & peta */
+const PATHS=[['materi','📖','Materi','6 topik + contoh nyata'],['video','🎬','Video','6 video pilihan'],['simulasi','🎮','Simulasi','3 tantangan seru'],['latihan','✏️','Latihan','Umpan balik langsung'],['kuis','🏆','Kuis','15 soal, nilai otomatis'],['pembahasan','💡','Pembahasan','Kupas tiap jawaban'],['refleksi','🌱','Refleksi','Catat perjalananmu']];
+function renderPaths(){
+  $('#paths').innerHTML=PATHS.map(p=>`<button class="card hov path ${done[p[0]]?'done':''}" data-go="${p[0]}"><span class="ok">✓</span><div class="ic">${p[1]}</div><h4>${p[2]}</h4><p>${p[3]}</p></button>`).join('');
+  const n=PATHS.filter(p=>done[p[0]]).length;
+  $('#progTxt').textContent=`${n} dari ${PATHS.length} bagian selesai`;
+  $('#bar').style.width=(n/PATHS.length*100)+'%';
+}
+function mark(k){if(done[k])return;done[k]=1;store.set('done',done);renderPaths()}
+
+/* navigasi */
+function go(id){
+  if(!$('#p-'+id))id='beranda';
+  $$('.page').forEach(p=>p.classList.toggle('on',p.id==='p-'+id));
+  $$('.menu button').forEach(b=>b.classList.toggle('on',b.dataset.go===id));
+  $('#menu').classList.remove('open');$('#burger').textContent='☰';
+  if(id==='pembahasan')renderReview();
+  window.scrollTo({top:0,behavior:'instant'});
+}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('.btn');
+  if(b&&!b.disabled){const r=b.getBoundingClientRect(),s=document.createElement('span'),d=Math.max(r.width,r.height);s.className='rip';s.style.cssText=`width:${d}px;height:${d}px;left:${e.clientX-r.left-d/2}px;top:${e.clientY-r.top-d/2}px`;b.appendChild(s);setTimeout(()=>s.remove(),600)}
+  const g=e.target.closest('[data-go]');
+  if(g)go(g.dataset.go);
+});
+$('#burger').onclick=()=>{const o=$('#menu').classList.toggle('open');$('#burger').textContent=o?'✕':'☰'};
+
+/* materi */
+const les=$$('.les');let li=0;const seen=new Set();
+$('#tabs').innerHTML=les.map((l,i)=>`<button data-l="${i}">${l.dataset.title}</button>`).join('');
+function lesson(i){li=i;seen.add(i);
+  les.forEach((l,j)=>l.classList.toggle('on',i===j));
+  $$('#tabs button').forEach((b,j)=>b.classList.toggle('on',i===j));
+  $('#lPrev').disabled=i===0;
+  $('#lNext').textContent=i===les.length-1?'Lanjut ke Video 🎬':'Selanjutnya →';
+}
+$('#tabs').onclick=e=>{const b=e.target.closest('button');if(b){lesson(+b.dataset.l);if(seen.size===les.length)mark('materi')}};
+$('#lPrev').onclick=()=>{lesson(li-1);$('#tabs').scrollIntoView({block:'center'})};
+$('#lNext').onclick=()=>{if(li===les.length-1){mark('materi');go('video')}else{lesson(li+1);if(seen.size===les.length)mark('materi');$('#tabs').scrollIntoView({block:'center'})}};
+lesson(0);
+$('#flips').innerHTML=[['🎯','Objektif','Berdasarkan fakta, bukan perasaan atau pendapat pribadi.'],['🧩','Sistematis','Disusun runtut mengikuti urutan bagian yang jelas.'],['🧠','Logis','Alur berpikirnya masuk akal, dari masalah sampai simpulan.'],['🔬','Metodis','Menggunakan metode tertentu untuk memperoleh data.'],['📏','Baku','Memakai ragam bahasa resmi sesuai kaidah dan EYD.'],['🔁','Dapat diuji','Orang lain dapat memeriksa atau mengulang penelitiannya.']]
+  .map(f=>`<button class="flip"><div><div class="s a"><span class="e">${f[0]}</span><b>${f[1]}</b><small>ketuk untuk membalik</small></div><div class="s b"><b>${f[1]}</b>${f[2]}</div></div></button>`).join('');
+$('#flips').onclick=e=>{const b=e.target.closest('.flip');if(b)b.classList.toggle('f')};
+
+/* video */
+const V=[['wTSzTkvOBxM','🌏','Mengenal Karya Ilmiah dalam Berbagai Bidang','Mulai dari sini untuk gambaran umumnya.'],
+['faVrIzTbRck','🏗️','Struktur Karya Ilmiah','Kenali bagian-bagian karya ilmiah.'],
+['QQ0DwB7ugJ8','🗣️','Kaidah Kebahasaan Karya Ilmiah','Ciri bahasa yang dipakai dalam tulisan ilmiah.'],
+['Dwgcb1yEyoU','🔬','BAB 3: Metodologi Penelitian','Cara merancang metode penelitian.'],
+['_MrB3CW86hU','📚','Pengutipan, Penomoran, dan Daftar Pustaka','Biar tulisanmu bebas plagiarisme.'],
+['CyDaUzGb5fs','🏁','BAB 5: Penutup','Cara menutup dengan simpulan dan saran.']];
+$('#vids').innerHTML=V.map((v,i)=>`<div class="card hov vid rv"><button class="thumb" data-v="${i}" aria-label="Putar ${v[2]}"><span class="em">${v[1]}</span><img src="https://i.ytimg.com/vi/${v[0]}/hqdefault.jpg" alt="" loading="lazy" onerror="this.remove()"><span class="play">▶</span></button><div class="in2"><h4>${v[2]}</h4><p>${v[3]}</p><a href="https://www.youtube.com/watch?v=${v[0]}" target="_blank" rel="noopener" data-yt>Buka di YouTube ↗</a></div></div>`).join('');
+$('#vids').onclick=e=>{
+  if(e.target.closest('[data-yt]')){mark('video');return}
+  const b=e.target.closest('[data-v]');if(!b)return;const id=V[b.dataset.v][0];
+  $('#frame').src=`https://www.youtube-nocookie.com/embed/${id}?autoplay=1`;
+  $('#ytLink').href=`https://www.youtube.com/watch?v=${id}`;
+  $('#modal').classList.add('on');mark('video');
+};
+function closeModal(){$('#modal').classList.remove('on');$('#frame').removeAttribute('src')}
+$('#mClose').onclick=closeModal;
+$('#modal').onclick=e=>{if(e.target.id==='modal')closeModal()};
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
+
+/* simulasi */
+const gdone=new Set();
+function gameDone(i){gdone.add(i);if(gdone.size===3)mark('simulasi')}
+$('#gtabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;
+  $$('#gtabs button').forEach(x=>x.classList.toggle('on',x===b));
+  $$('.gp').forEach((p,i)=>p.classList.toggle('on',i==b.dataset.g))};
+const ORDER=['Abstrak','Pendahuluan','Landasan Teori','Metodologi Penelitian','Hasil dan Pembahasan','Penutup','Daftar Pustaka'];
+let pos=0;
+function initSort(){pos=0;$('#m0').className='msg';
+  $('#slots').innerHTML=ORDER.map((_,i)=>`<div class="slot">${i+1}. ………</div>`).join('');
+  $('#pool').innerHTML=shuffle(ORDER).map(t=>`<button class="tok">${t}</button>`).join('')}
+$('#pool').onclick=e=>{const b=e.target.closest('.tok');if(!b)return;const m=$('#m0');
+  if(b.textContent===ORDER[pos]){const s=$$('.slot')[pos];s.classList.add('full');s.textContent=`${pos+1}. ${ORDER[pos]} ✓`;b.remove();pos++;m.className='msg';
+    if(pos===ORDER.length){m.className='msg ok';m.textContent='🎉 Sempurna! Kamu sudah hafal sistematika karya ilmiah.';confetti();gameDone(0)}}
+  else{b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake');m.className='msg no';m.textContent=`Belum tepat. Pikirkan lagi, apa bagian ke-${pos+1}?`}};
+$('#r0').onclick=initSort;initSort();
+
+const D=[['Sebanyak 42 dari 60 responden tidur kurang dari 7 jam per hari.',1,'Ada angka yang bisa diperiksa.'],
+['Pelajaran pagi itu sangat membosankan.',0,'“Membosankan” adalah penilaian pribadi.'],
+['Air murni mendidih pada suhu 100°C pada tekanan 1 atmosfer.',1,'Dapat dibuktikan lewat percobaan.'],
+['Kantin sekolah kita adalah yang terbaik di kota.',0,'“Terbaik” tanpa ukuran atau data adalah opini.'],
+['Berat sampah plastik turun dari 7 kg menjadi 4 kg per hari setelah program tumbler.',1,'Hasil pengukuran yang dapat diverifikasi.'],
+['Sepertinya siswa zaman sekarang malas membaca.',0,'Kata “sepertinya” menandakan dugaan tanpa data.'],
+['Penelitian dilaksanakan pada 3–14 Agustus dengan metode observasi.',1,'Waktu dan metode adalah informasi faktual.'],
+['Menurut saya, warna seragam olahraga kita kurang keren.',0,'Ini selera pribadi.']];
+let di=0,ds=0,dd=D;
+function showD(){$('#dN').textContent=`Kasus ${di+1} / ${D.length}`;$('#dS').textContent=`Skor: ${ds}`;
+  $('#dCard').textContent=dd[di][0];$('#m1').className='msg';$('#dNext').hidden=true;$('#dBtns').style.display=''}
+$('#dBtns').onclick=e=>{const b=e.target.closest('[data-a]');if(!b)return;const ok=+b.dataset.a===dd[di][1];if(ok)ds++;
+  $('#dS').textContent=`Skor: ${ds}`;$('#dBtns').style.display='none';
+  const m=$('#m1');m.className='msg '+(ok?'ok':'no');m.textContent=(ok?'✅ Tepat! ':'❌ Kurang tepat. ')+dd[di][2];
+  const n=$('#dNext');n.hidden=false;n.textContent=di===D.length-1?'Lihat hasil 🏁':'Lanjut →'};
+$('#dNext').onclick=()=>{
+  if(di===D.length){di=0;ds=0;dd=shuffle(D);showD();return}
+  if(di===D.length-1){di++;$('#dN').textContent='Selesai!';$('#m1').className='msg ok';$('#m1').textContent='Kasus ditutup, Detektif!';
+    $('#dCard').textContent=`🏅 Skormu ${ds} dari ${D.length}`;$('#dNext').textContent='↻ Main lagi';gameDone(1);if(ds>=6)confetti();return}
+  di++;showD()};
+showD();
+
+const bf=['b1','b2','b3','b4','b5','b6'];
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function bib(){const v=bf.map(i=>$('#'+i).value.trim());
+  const [d,b,t,j,k,p]=v.map((x,i)=>esc(x)||['[Nama depan]','[Nama belakang]','[Tahun]','[Judul]','[Kota]','[Penerbit]'][i]);
+  $('#bOut').innerHTML=`${b}, ${d}. ${t}. <i>${j}</i>. ${k}: ${p}.`;
+  if(v.every(x=>x))gameDone(2)}
+bf.forEach(i=>$('#'+i).oninput=bib);bib();
+$('#bEx').onclick=()=>{['Gorys','Keraf','2004','Komposisi','Ende','Nusa Indah'].forEach((x,i)=>$('#'+bf[i]).value=x);bib()};
+$('#bClr').onclick=()=>{bf.forEach(i=>$('#'+i).value='');bib()};
+$('#bCopy').onclick=async()=>{const t=$('#bOut').innerText;
+  try{await navigator.clipboard.writeText(t)}catch(e){const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();const ok=document.execCommand('copy');a.remove();if(!ok){toast('Blok teksnya lalu salin manual, ya');return}}
+  toast('📋 Daftar pustaka tersalin')};
+
+/* latihan */
+const L=[{t:'pg',q:'Pernyataan “Tulisan ilmiah boleh dibuat hanya berdasarkan perasaan penulis.”',o:['Benar','Salah'],a:1,h:'Ingat ciri objektif.'},
+{t:'isi',q:'Bentuk baku dari kata “analisa” adalah …',a:['analisis'],h:'Berakhiran -sis.'},
+{t:'pg',q:'Rina ingin menjelaskan cara ia menyebar angket dan memilih responden. Ia menuliskannya di …',o:['Pendahuluan','Metodologi penelitian','Penutup'],a:1,h:'Bagian ini menjawab “bagaimana caranya?”.'},
+{t:'isi',q:'Rencana penelitian yang dibuat sebelum penelitian dilakukan disebut …',a:['proposal','proposal penelitian'],h:'Diawali huruf P.'},
+{t:'pg',q:'Manakah kalimat yang paling ilmiah?',o:['Aku rasa hasilnya lumayan bagus.','Hasilnya gila, naik banget!','Hasil penelitian menunjukkan kenaikan sebesar 18%.'],a:2,h:'Cari yang objektif dan terukur.'},
+{t:'isi',q:'Mengambil ide atau tulisan orang lain tanpa mencantumkan sumber disebut …',a:['plagiarisme','plagiat','plagiasi'],h:'Sitasi mencegah hal ini.'}];
+function renderDrills(){
+  $('#drills').innerHTML=L.map((x,i)=>`<div class="card" data-d="${i}"><div class="num">LATIHAN ${i+1}</div><div class="q">${x.q}</div>${x.t==='pg'
+    ?x.o.map((o,j)=>`<button class="opt" data-o="${j}"><i>${'ABC'[j]}</i>${o}</button>`).join('')
+    :`<div class="fill"><input type="text" placeholder="Ketik jawabanmu…" autocomplete="off" autocapitalize="off"><button class="btn g" data-cek>Periksa</button></div>`}<div class="msg"></div></div>`).join('');
+}
+const dok=new Set();
+function drillRes(c,ok){const m=c.querySelector('.msg'),x=L[c.dataset.d];m.className='msg '+(ok?'ok':'no');
+  m.textContent=ok?'🎉 Benar, mantap!':'Belum tepat. Petunjuk: '+x.h;
+  if(ok){c.querySelectorAll('button,input').forEach(e=>e.disabled=true);dok.add(c.dataset.d);if(dok.size===L.length){mark('latihan');confetti();toast('Semua latihan selesai! 🎊')}}
+  else{c.classList.remove('shake');void c.offsetWidth;c.classList.add('shake')}}
+$('#drills').onclick=e=>{const c=e.target.closest('[data-d]');if(!c)return;const x=L[c.dataset.d];
+  const o=e.target.closest('.opt');
+  if(o&&!o.disabled){c.querySelectorAll('.opt').forEach(z=>z.classList.remove('right','wrong'));const ok=+o.dataset.o===x.a;o.classList.add(ok?'right':'wrong');drillRes(c,ok)}
+  if(e.target.closest('[data-cek]')){const v=c.querySelector('input').value.trim().toLowerCase().replace(/[.!]/g,'').replace(/\s+/g,' ');if(!v){toast('Isi jawabanmu dulu, ya');return}drillRes(c,x.a.includes(v))}
+};
+$('#drills').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('input'))e.target.nextElementSibling.click()});
+$('#drReset').onclick=()=>{dok.clear();renderDrills();toast('Latihan diulang dari awal')};
+renderDrills();
+
+/* kuis */
+const Q=[
+['Karya ilmiah adalah …',['Cerita rekaan berdasarkan imajinasi penulis','Tulisan sistematis berdasarkan fakta, data, atau hasil penelitian','Kumpulan pendapat pribadi tentang suatu peristiwa','Tulisan untuk mempromosikan produk','Catatan harian tentang pengalaman'],1,'Kata kuncinya: fakta/data, sistematis, dan dapat dipertanggungjawabkan.'],
+['Berikut yang merupakan ciri karya ilmiah adalah …',['Subjektif','Imajinatif','Objektif','Emosional','Persuasif tanpa data'],2,'Objektif berarti didasarkan pada fakta, tidak dipengaruhi perasaan penulis.'],
+['Tulisan berbasis fakta tentang manfaat tidur siang yang ditulis santai untuk pembaca majalah remaja termasuk …',['Disertasi','Proposal','Skripsi','Karya ilmiah populer','Tesis'],3,'Karya ilmiah populer tetap berbasis fakta, tetapi bahasanya disesuaikan untuk masyarakat umum.'],
+['Latar belakang dan rumusan masalah terdapat pada bagian …',['Pendahuluan','Metodologi','Pembahasan','Penutup','Lampiran'],0,'BAB I Pendahuluan berisi latar belakang, rumusan masalah, tujuan, dan manfaat.'],
+['Fungsi landasan teori dalam karya ilmiah adalah …',['Memuat foto kegiatan','Mengucapkan terima kasih','Memberi dasar konsep dan teori yang relevan','Menyajikan saran','Memuat data mentah'],2,'Landasan teori menjadi pijakan ilmiah untuk menganalisis masalah.'],
+['Populasi, sampel, dan teknik pengumpulan data dijelaskan dalam …',['Abstrak saja','BAB I','BAB II','BAB III','Daftar pustaka'],3,'BAB III Metodologi Penelitian menjelaskan cara penelitian dilakukan.'],
+['“Sebanyak 65% responden mengaku lebih fokus setelah sarapan, sebagaimana tampak pada Grafik 2.” Kalimat ini paling tepat berada di bagian …',['Kata pengantar','Hasil dan pembahasan','Rumusan masalah','Manfaat penelitian','Halaman judul'],1,'Temuan berupa data, tabel, atau grafik disajikan di BAB IV Hasil dan Pembahasan.'],
+['Isi utama bagian penutup adalah …',['Simpulan dan saran','Hipotesis dan teori','Sampel dan populasi','Daftar isi dan abstrak','Latar belakang dan tujuan'],0,'BAB V berisi simpulan yang menjawab rumusan masalah, serta saran.'],
+['Kelompok kata yang semuanya baku adalah …',['analisa, resiko, jadwal','analisis, risiko, praktik','analisis, resiko, praktek','analisa, risiko, praktik','analisis, risiko, praktek'],1,'Bentuk baku menurut KBBI: analisis, risiko, praktik.'],
+['Kalimat efektif untuk karya ilmiah adalah …',['Para siswa-siswa mengisi angket.','Banyak responden-responden yang setuju.','Data tersebut diolah dengan persentase.','Adapun daripada hasilnya adalah baik.','Demi untuk efisiensi, angket disebar daring.'],2,'Pilihan lain mengandung pemborosan kata: para siswa-siswa, banyak responden-responden, adapun daripada, demi untuk.'],
+['Penggunaan bentuk impersonal yang tepat adalah …',['Aku mewawancarai kepala sekolah.','Gue nyebar angket ke 50 orang.','Kami-kami ini sudah mengamati kantin.','Wawancara dilakukan terhadap kepala sekolah.','Saya pribadi merasa data ini bagus.'],3,'Bentuk pasif/impersonal menonjolkan kegiatan penelitiannya, bukan diri penulis.'],
+['Penulisan daftar pustaka buku yang tepat adalah …',['Komposisi. Gorys Keraf. Ende. 2004.','Keraf, Gorys. 2004. Komposisi. Ende: Nusa Indah.','Gorys Keraf, Nusa Indah, Komposisi, 2004.','2004. Keraf. Nusa Indah: Komposisi.','Nusa Indah: Ende. Komposisi. Keraf.'],1,'Polanya: Nama belakang, Nama depan. Tahun. Judul (cetak miring). Kota: Penerbit.'],
+['Dito membaca jurnal, lalu menuliskan idenya dengan kalimatnya sendiri dan mencantumkan (Sari, 2023). Dito melakukan …',['Plagiarisme','Kutipan langsung','Kutipan tidak langsung','Manipulasi data','Penyusunan hipotesis'],2,'Parafrasa ide orang lain disertai sumber adalah kutipan tidak langsung.'],
+['Rumusan masalah yang paling baik untuk penelitian siswa adalah …',['Apakah HP itu jahat?','Kenapa dunia berubah?','Siapa siswa paling keren?','Bagaimana hubungan durasi bermain HP malam hari dengan kualitas tidur siswa kelas XI?','Apakah semua orang suka belajar?'],3,'Rumusan masalah yang baik itu spesifik, jelas subjeknya, dan bisa diteliti dengan data.'],
+['Urutan langkah menulis karya ilmiah yang tepat adalah …',['Menulis draf → memilih topik → mengumpulkan data','Memilih topik → merumuskan masalah → mengumpulkan data → menulis → menyunting','Menyunting → menulis → memilih topik','Mengumpulkan data → menyunting → merumuskan masalah','Menulis simpulan → mencari data → memilih topik'],1,'Mulai dari topik dan masalah, baru cari data, tulis, dan akhiri dengan penyuntingan.']];
+let qi=0,ans=store.get('ans',Array(Q.length).fill(null)),fin=store.get('fin',false);
+function renderQuiz(){
+  const el=$('#quiz');
+  if(fin){const c=Q.filter((q,i)=>ans[i]===q[2]).length,s=Math.round(c/Q.length*100);
+    el.innerHTML=`<div class="card center"><h3>${s>=90?'🌟 Luar biasa, Peneliti Muda!':s>=75?'🎉 Selamat, kamu tuntas!':'💪 Sedikit lagi, jangan menyerah!'}</h3>
+    <div class="ring" style="--p:${s}"><div><b>${s}</b><span>nilai</span></div></div>
+    <p>✅ ${c} benar &nbsp;·&nbsp; ❌ ${Q.length-c} salah<br>${s>=75?'Nilaimu sudah mencapai KKM (75).':'Nilaimu belum mencapai KKM (75). Baca pembahasan, lalu coba lagi.'}</p>
+    <div class="acts" style="justify-content:center;margin-top:20px"><button class="btn g" data-go="pembahasan">💡 Lihat pembahasan</button><button class="btn o" id="retry">↻ Ulangi kuis</button></div></div>`;
+    $('#retry').onclick=()=>{ans=Array(Q.length).fill(null);fin=false;qi=0;saveQ();renderQuiz()};return}
+  const q=Q[qi],n=ans.filter(a=>a!==null).length;
+  el.innerHTML=`<div class="card"><div class="qtop"><span>Soal ${qi+1} dari ${Q.length}</span><span>Terjawab: ${n}/${Q.length}</span></div>
+  <div class="prog"><b style="width:${n/Q.length*100}%"></b></div><div class="q">${q[0]}</div>
+  ${q[1].map((o,j)=>`<button class="opt ${ans[qi]===j?'sel':''}" data-o="${j}"><i>${'ABCDE'[j]}</i>${o}</button>`).join('')}
+  <div class="qnav"><button class="btn o" id="qp" ${qi?'':'disabled'}>← Kembali</button>${qi<Q.length-1?'<button class="btn" id="qn">Lanjut →</button>':'<button class="btn g" id="qs">Kumpulkan ✓</button>'}</div>
+  <div class="dots">${Q.map((_,i)=>`<button data-q="${i}" class="${i===qi?'c':ans[i]!==null?'f':''}">${i+1}</button>`).join('')}</div></div>`;
+}
+function saveQ(){store.set('ans',ans);store.set('fin',fin)}
+$('#quiz').onclick=e=>{if(fin)return;const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.o!==undefined){ans[qi]=+b.dataset.o;saveQ();renderQuiz()}
+  else if(b.dataset.q!==undefined){qi=+b.dataset.q;renderQuiz()}
+  else if(b.id==='qp'){qi--;renderQuiz()}
+  else if(b.id==='qn'){qi++;renderQuiz()}
+  else if(b.id==='qs'){const k=ans.indexOf(null);if(k>-1){qi=k;renderQuiz();toast(`Soal nomor ${k+1} belum dijawab`);return}
+    fin=true;saveQ();mark('kuis');renderQuiz();if(Q.filter((q,i)=>ans[i]===q[2]).length/Q.length>=.745)confetti()}
+};
+renderQuiz();
+function renderReview(){
+  const el=$('#review');
+  if(!fin){el.innerHTML=`<div class="card center"><div style="font-size:64px">🔒</div><h3>Pembahasan masih terkunci</h3><p style="margin:8px 0 18px">Selesaikan kuisnya dulu, nanti pembahasan lengkapnya terbuka di sini.</p><button class="btn g" data-go="kuis">🏆 Kerjakan kuis</button></div>`;return}
+  mark('pembahasan');
+  el.innerHTML=Q.map((q,i)=>{const ok=ans[i]===q[2];return `<div class="card"><div class="num">SOAL ${i+1}<span class="pill ${ok?'ok':'no'}">${ok?'Benar':'Salah'}</span></div><div class="q">${q[0]}</div>
+  ${q[1].map((o,j)=>`<button class="opt ${j===q[2]?'right':j===ans[i]?'wrong':''}" disabled><i>${'ABCDE'[j]}</i>${o}${j===ans[i]?' &nbsp;← jawabanmu':''}</button>`).join('')}
+  <div class="exp">💡 <b>Pembahasan:</b> ${q[3]}</div></div>`}).join('')+`<div class="center"><button class="btn g" data-go="refleksi">🌱 Lanjut ke refleksi</button></div>`;
+}
+
+/* refleksi */
+const M=[['🤩','Paham banget'],['🙂','Cukup paham'],['🤔','Masih ragu'],['😵','Butuh bantuan']];
+const C=['Menjelaskan pengertian dan ciri karya ilmiah','Membedakan jenis-jenis karya ilmiah','Menyebutkan sistematika karya ilmiah','Memakai bahasa baku dan kalimat efektif','Menulis kutipan dan daftar pustaka'];
+let R=store.get('ref',{m:-1,c:[],t:['','','','']});
+function renderRef(){
+  $('#moods').innerHTML=M.map((m,i)=>`<button class="mood ${R.m===i?'on':''}" data-m="${i}"><span>${m[0]}</span>${m[1]}</button>`).join('');
+  $('#checks').innerHTML=C.map((c,i)=>`<label class="check"><input type="checkbox" data-c="${i}" ${R.c[i]?'checked':''}><span>${c}</span></label>`).join('');
+  R.t.forEach((t,i)=>$('#t'+(i+1)).value=t);
+}
+$('#moods').onclick=e=>{const b=e.target.closest('[data-m]');if(!b)return;R.m=+b.dataset.m;$$('.mood').forEach(x=>x.classList.toggle('on',x===b))};
+$('#checks').onchange=e=>{R.c[e.target.dataset.c]=e.target.checked};
+function readRef(){R.t=[1,2,3,4].map(i=>$('#t'+i).value)}
+$('#save').onclick=()=>{readRef();if(R.m<0){toast('Pilih dulu perasaanmu di nomor 1, ya');return}
+  const ok=store.set('ref',R);mark('refleksi');toast(ok?'💚 Refleksimu tersimpan. Terima kasih!':'Browser ini tidak bisa menyimpan. Pakai “Unduh catatan”, ya');confetti()};
+$('#dl').onclick=()=>{readRef();
+  const s=['REFLEKSI PEMBELAJARAN - KARYA ILMIAH (Bahasa Indonesia XI)',new Date().toLocaleDateString('id-ID',{dateStyle:'long'}),'','1. Perasaanku: '+(R.m<0?'-':M[R.m][1]),'2. Aku sudah bisa:',...C.map((c,i)=>`   [${R.c[i]?'x':' '}] ${c}`),'3. Paling menarik: '+(R.t[0]||'-'),'4. Masih membingungkan: '+(R.t[1]||'-'),'5. Topik yang ingin diteliti: '+(R.t[2]||'-'),'   Manfaat bagi sesama: '+(R.t[3]||'-')].join('\n');
+  const u=URL.createObjectURL(new Blob([s],{type:'text/plain'})),a=document.createElement('a');a.href=u;a.download='Refleksi Karya Ilmiah.txt';a.click();setTimeout(()=>URL.revokeObjectURL(u),500);toast('⬇️ Catatan diunduh')};
+let armed=0;
+$('#clr').onclick=()=>{if(Date.now()-armed>3000){armed=Date.now();toast('Ketuk “Hapus” sekali lagi untuk menghapus refleksi');return}
+  armed=0;R={m:-1,c:[],t:['','','','']};store.set('ref',R);renderRef();toast('Refleksi dihapus')};
+renderRef();
+
+/* animasi masuk + angka */
+const io=new IntersectionObserver(es=>es.forEach(x=>{if(!x.isIntersecting)return;x.target.classList.add('in');io.unobserve(x.target);
+  const b=x.target.querySelector('[data-count]');if(b){const n=+b.dataset.count,t0=performance.now();(function f(t){const p=Math.min(1,(t-t0)/900);b.textContent=Math.round(n*p);if(p<1)requestAnimationFrame(f)})(t0)}}),{threshold:.1});
+$$('.rv').forEach(e=>io.observe(e));
+renderPaths();go('beranda');
+</script>
+</body>
+</html>

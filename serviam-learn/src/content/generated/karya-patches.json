@@ -1,0 +1,87 @@
+[
+ {
+  "id": "embed-style",
+  "find": "</style>\n</head>",
+  "replace": "/* Serviam Learn LMS embed integration: hide duplicate brand logo, clean visible sub-nav, no nested scroll */\nheader{position:relative;top:auto;background:#fff;box-shadow:none;border-bottom:1px solid rgba(11,37,89,.08)}\nheader .logo,header .burger{display:none!important}\nheader .nav{justify-content:flex-start;height:auto!important;padding:10px 14px;gap:6px}\nheader .menu{display:flex!important;position:static!important;flex-direction:row!important;flex-wrap:nowrap!important;overflow-x:auto!important;background:transparent!important;border:0!important;border-radius:0!important;padding:2px 0!important;box-shadow:none!important;width:100%!important;gap:6px!important;opacity:1!important;visibility:visible!important;transform:none!important;-webkit-overflow-scrolling:touch}\nheader .menu button{flex:0 0 auto;white-space:nowrap;padding:8px 12px!important;font-size:13.5px!important}\nheader .menu button span{display:inline!important;margin-right:5px}\nbody{overflow-x:hidden;background:#f4f9fd}\nmain{padding-top:16px}\n</style>\n</head>"
+ },
+ {
+  "id": "storage",
+  "find": "const store={get(k,d){try{const v=localStorage.getItem('serviam_ki_'+k);return v?JSON.parse(v):d}catch(e){return d}},\n  set(k,v){try{localStorage.setItem('serviam_ki_'+k,JSON.stringify(v));return true}catch(e){return false}}};",
+  "replace": "const SV=/*__SERVIAM_STATE__*/{};\nconst store={get(k,d){return SV[k]!==undefined?SV[k]:d},set(k,v){SV[k]=v;return true}};\nconst api=async(p,b)=>{if(SV.preview)return{ok:false,preview:true,message:'Mode pratinjau guru: aksi penyimpanan dinonaktifkan.'};try{const r=await fetch('/belajar/api/'+p,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(b||{}),credentials:'same-origin'});let j={};try{j=await r.json()}catch(e){}return Object.assign({ok:r.ok},j)}catch(e){return{ok:false}}};\nconst pend=[];let sending=false;\nasync function submitQuiz(){if(SV.preview){toast('Mode pratinjau guru: kuis tidak dapat dikirim sebagai siswa.');return}if(sending)return;sending=true;try{await Promise.all(pend);const r=await api('kuis/selesai');if(!r.ok){toast(r.message||'Kuis belum terkirim. Coba lagi.');return}rev=r.review;fin=true;mark('kuis');renderQuiz();if(rev.filter(x=>x.k===x.a).length/Q.length>=.745)confetti()}finally{sending=false}}"
+ },
+ {
+  "id": "progress",
+  "find": "function mark(k){if(done[k])return;done[k]=1;store.set('done',done);renderPaths()}",
+  "replace": "function mark(k){if(SV.preview||done[k])return;done[k]=1;renderPaths();api('progress',{section:k}).then(r=>{if(!r.ok)toast('Progres belum tersimpan. Periksa koneksi.')})}"
+ },
+ {
+  "id": "quiz-data",
+  "find": "const Q=[\n['Karya ilmiah adalah …',['Cerita rekaan berdasarkan imajinasi penulis','Tulisan sistematis berdasarkan fakta, data, atau hasil penelitian','Kumpulan pendapat pribadi tentang suatu peristiwa','Tulisan untuk mempromosikan produk','Catatan harian tentang pengalaman'],1,'Kata kuncinya: fakta/data, sistematis, dan dapat dipertanggungjawabkan.'],\n['Berikut yang merupakan ciri karya ilmiah adalah …',['Subjektif','Imajinatif','Objektif','Emosional','Persuasif tanpa data'],2,'Objektif berarti didasarkan pada fakta, tidak dipengaruhi perasaan penulis.'],\n['Tulisan berbasis fakta tentang manfaat tidur siang yang ditulis santai untuk pembaca majalah remaja termasuk …',['Disertasi','Proposal','Skripsi','Karya ilmiah populer','Tesis'],3,'Karya ilmiah populer tetap berbasis fakta, tetapi bahasanya disesuaikan untuk masyarakat umum.'],\n['Latar belakang dan rumusan masalah terdapat pada bagian …',['Pendahuluan','Metodologi','Pembahasan','Penutup','Lampiran'],0,'BAB I Pendahuluan berisi latar belakang, rumusan masalah, tujuan, dan manfaat.'],\n['Fungsi landasan teori dalam karya ilmiah adalah …',['Memuat foto kegiatan','Mengucapkan terima kasih','Memberi dasar konsep dan teori yang relevan','Menyajikan saran','Memuat data mentah'],2,'Landasan teori menjadi pijakan ilmiah untuk menganalisis masalah.'],\n['Populasi, sampel, dan teknik pengumpulan data dijelaskan dalam …',['Abstrak saja','BAB I','BAB II','BAB III','Daftar pustaka'],3,'BAB III Metodologi Penelitian menjelaskan cara penelitian dilakukan.'],\n['“Sebanyak 65% responden mengaku lebih fokus setelah sarapan, sebagaimana tampak pada Grafik 2.” Kalimat ini paling tepat berada di bagian …',['Kata pengantar','Hasil dan pembahasan','Rumusan masalah','Manfaat penelitian','Halaman judul'],1,'Temuan berupa data, tabel, atau grafik disajikan di BAB IV Hasil dan Pembahasan.'],\n['Isi utama bagian penutup adalah …',['Simpulan dan saran','Hipotesis dan teori','Sampel dan populasi','Daftar isi dan abstrak','Latar belakang dan tujuan'],0,'BAB V berisi simpulan yang menjawab rumusan masalah, serta saran.'],\n['Kelompok kata yang semuanya baku adalah …',['analisa, resiko, jadwal','analisis, risiko, praktik','analisis, resiko, praktek','analisa, risiko, praktik','analisis, risiko, praktek'],1,'Bentuk baku menurut KBBI: analisis, risiko, praktik.'],\n['Kalimat efektif untuk karya ilmiah adalah …',['Para siswa-siswa mengisi angket.','Banyak responden-responden yang setuju.','Data tersebut diolah dengan persentase.','Adapun daripada hasilnya adalah baik.','Demi untuk efisiensi, angket disebar daring.'],2,'Pilihan lain mengandung pemborosan kata: para siswa-siswa, banyak responden-responden, adapun daripada, demi untuk.'],\n['Penggunaan bentuk impersonal yang tepat adalah …',['Aku mewawancarai kepala sekolah.','Gue nyebar angket ke 50 orang.','Kami-kami ini sudah mengamati kantin.','Wawancara dilakukan terhadap kepala sekolah.','Saya pribadi merasa data ini bagus.'],3,'Bentuk pasif/impersonal menonjolkan kegiatan penelitiannya, bukan diri penulis.'],\n['Penulisan daftar pustaka buku yang tepat adalah …',['Komposisi. Gorys Keraf. Ende. 2004.','Keraf, Gorys. 2004. Komposisi. Ende: Nusa Indah.','Gorys Keraf, Nusa Indah, Komposisi, 2004.','2004. Keraf. Nusa Indah: Komposisi.','Nusa Indah: Ende. Komposisi. Keraf.'],1,'Polanya: Nama belakang, Nama depan. Tahun. Judul (cetak miring). Kota: Penerbit.'],\n['Dito membaca jurnal, lalu menuliskan idenya dengan kalimatnya sendiri dan mencantumkan (Sari, 2023). Dito melakukan …',['Plagiarisme','Kutipan langsung','Kutipan tidak langsung','Manipulasi data','Penyusunan hipotesis'],2,'Parafrasa ide orang lain disertai sumber adalah kutipan tidak langsung.'],\n['Rumusan masalah yang paling baik untuk penelitian siswa adalah …',['Apakah HP itu jahat?','Kenapa dunia berubah?','Siapa siswa paling keren?','Bagaimana hubungan durasi bermain HP malam hari dengan kualitas tidur siswa kelas XI?','Apakah semua orang suka belajar?'],3,'Rumusan masalah yang baik itu spesifik, jelas subjeknya, dan bisa diteliti dengan data.'],\n['Urutan langkah menulis karya ilmiah yang tepat adalah …',['Menulis draf → memilih topik → mengumpulkan data','Memilih topik → merumuskan masalah → mengumpulkan data → menulis → menyunting','Menyunting → menulis → memilih topik','Mengumpulkan data → menyunting → merumuskan masalah','Menulis simpulan → mencari data → memilih topik'],1,'Mulai dari topik dan masalah, baru cari data, tulis, dan akhiri dengan penyuntingan.']];",
+  "replace": "const Q=[[\"Karya ilmiah adalah …\",[\"Cerita rekaan berdasarkan imajinasi penulis\",\"Tulisan sistematis berdasarkan fakta, data, atau hasil penelitian\",\"Kumpulan pendapat pribadi tentang suatu peristiwa\",\"Tulisan untuk mempromosikan produk\",\"Catatan harian tentang pengalaman\"]],[\"Berikut yang merupakan ciri karya ilmiah adalah …\",[\"Subjektif\",\"Imajinatif\",\"Objektif\",\"Emosional\",\"Persuasif tanpa data\"]],[\"Tulisan berbasis fakta tentang manfaat tidur siang yang ditulis santai untuk pembaca majalah remaja termasuk …\",[\"Disertasi\",\"Proposal\",\"Skripsi\",\"Karya ilmiah populer\",\"Tesis\"]],[\"Latar belakang dan rumusan masalah terdapat pada bagian …\",[\"Pendahuluan\",\"Metodologi\",\"Pembahasan\",\"Penutup\",\"Lampiran\"]],[\"Fungsi landasan teori dalam karya ilmiah adalah …\",[\"Memuat foto kegiatan\",\"Mengucapkan terima kasih\",\"Memberi dasar konsep dan teori yang relevan\",\"Menyajikan saran\",\"Memuat data mentah\"]],[\"Populasi, sampel, dan teknik pengumpulan data dijelaskan dalam …\",[\"Abstrak saja\",\"BAB I\",\"BAB II\",\"BAB III\",\"Daftar pustaka\"]],[\"“Sebanyak 65% responden mengaku lebih fokus setelah sarapan, sebagaimana tampak pada Grafik 2.” Kalimat ini paling tepat berada di bagian …\",[\"Kata pengantar\",\"Hasil dan pembahasan\",\"Rumusan masalah\",\"Manfaat penelitian\",\"Halaman judul\"]],[\"Isi utama bagian penutup adalah …\",[\"Simpulan dan saran\",\"Hipotesis dan teori\",\"Sampel dan populasi\",\"Daftar isi dan abstrak\",\"Latar belakang dan tujuan\"]],[\"Kelompok kata yang semuanya baku adalah …\",[\"analisa, resiko, jadwal\",\"analisis, risiko, praktik\",\"analisis, resiko, praktek\",\"analisa, risiko, praktik\",\"analisis, risiko, praktek\"]],[\"Kalimat efektif untuk karya ilmiah adalah …\",[\"Para siswa-siswa mengisi angket.\",\"Banyak responden-responden yang setuju.\",\"Data tersebut diolah dengan persentase.\",\"Adapun daripada hasilnya adalah baik.\",\"Demi untuk efisiensi, angket disebar daring.\"]],[\"Penggunaan bentuk impersonal yang tepat adalah …\",[\"Aku mewawancarai kepala sekolah.\",\"Gue nyebar angket ke 50 orang.\",\"Kami-kami ini sudah mengamati kantin.\",\"Wawancara dilakukan terhadap kepala sekolah.\",\"Saya pribadi merasa data ini bagus.\"]],[\"Penulisan daftar pustaka buku yang tepat adalah …\",[\"Komposisi. Gorys Keraf. Ende. 2004.\",\"Keraf, Gorys. 2004. Komposisi. Ende: Nusa Indah.\",\"Gorys Keraf, Nusa Indah, Komposisi, 2004.\",\"2004. Keraf. Nusa Indah: Komposisi.\",\"Nusa Indah: Ende. Komposisi. Keraf.\"]],[\"Dito membaca jurnal, lalu menuliskan idenya dengan kalimatnya sendiri dan mencantumkan (Sari, 2023). Dito melakukan …\",[\"Plagiarisme\",\"Kutipan langsung\",\"Kutipan tidak langsung\",\"Manipulasi data\",\"Penyusunan hipotesis\"]],[\"Rumusan masalah yang paling baik untuk penelitian siswa adalah …\",[\"Apakah HP itu jahat?\",\"Kenapa dunia berubah?\",\"Siapa siswa paling keren?\",\"Bagaimana hubungan durasi bermain HP malam hari dengan kualitas tidur siswa kelas XI?\",\"Apakah semua orang suka belajar?\"]],[\"Urutan langkah menulis karya ilmiah yang tepat adalah …\",[\"Menulis draf → memilih topik → mengumpulkan data\",\"Memilih topik → merumuskan masalah → mengumpulkan data → menulis → menyunting\",\"Menyunting → menulis → memilih topik\",\"Mengumpulkan data → menyunting → merumuskan masalah\",\"Menulis simpulan → mencari data → memilih topik\"]]];"
+ },
+ {
+  "id": "quiz-state",
+  "find": "let qi=0,ans=store.get('ans',Array(Q.length).fill(null)),fin=store.get('fin',false);",
+  "replace": "let qi=0,ans=store.get('ans',Array(Q.length).fill(null)),fin=store.get('fin',false),rev=store.get('rev',null),saved=[...ans];"
+ },
+ {
+  "id": "quiz-score",
+  "find": "const c=Q.filter((q,i)=>ans[i]===q[2]).length,s=Math.round(c/Q.length*100);",
+  "replace": "const c=rev.filter(r=>r.k===r.a).length,s=Math.round(c/Q.length*100);"
+ },
+ {
+  "id": "quiz-retry",
+  "find": "$('#retry').onclick=()=>{ans=Array(Q.length).fill(null);fin=false;qi=0;saveQ();renderQuiz()};return}",
+  "replace": "$('#retry').onclick=async()=>{if(SV.preview){toast('Mode pratinjau guru.');return}const r=await api('kuis/ulangi');if(!r.ok){toast('Gagal mengulang kuis. Coba lagi.');return}ans=Array(Q.length).fill(null);saved=[...ans];fin=false;rev=null;qi=0;renderQuiz()};return}"
+ },
+ {
+  "id": "quiz-save",
+  "find": "function saveQ(){store.set('ans',ans);store.set('fin',fin)}",
+  "replace": "function saveQ(){if(SV.preview)return;ans.forEach((v,i)=>{if(v!==null&&v!==saved[i]){saved[i]=v;pend.push(api('jawaban',{q:i+1,choice:v}).then(r=>{if(!r.ok){saved[i]=undefined;toast('Jawaban belum tersimpan. Periksa koneksi.')}}))}})}"
+ },
+ {
+  "id": "quiz-submit",
+  "find": "fin=true;saveQ();mark('kuis');renderQuiz();if(Q.filter((q,i)=>ans[i]===q[2]).length/Q.length>=.745)confetti()",
+  "replace": "void submitQuiz()"
+ },
+ {
+  "id": "review-ok",
+  "find": "const ok=ans[i]===q[2];return",
+  "replace": "const ok=rev[i].a===rev[i].k;return"
+ },
+ {
+  "id": "review-right",
+  "find": "${j===q[2]?'right':j===ans[i]?'wrong':''}",
+  "replace": "${j===rev[i].k?'right':j===rev[i].a?'wrong':''}"
+ },
+ {
+  "id": "review-mine",
+  "find": "${j===ans[i]?' &nbsp;← jawabanmu':''}",
+  "replace": "${j===rev[i].a?' &nbsp;← jawabanmu':''}"
+ },
+ {
+  "id": "review-exp",
+  "find": "${q[3]}",
+  "replace": "${rev[i].e}"
+ },
+ {
+  "id": "reflection-save",
+  "find": "$('#save').onclick=()=>{readRef();if(R.m<0){toast('Pilih dulu perasaanmu di nomor 1, ya');return}\n  const ok=store.set('ref',R);mark('refleksi');toast(ok?'💚 Refleksimu tersimpan. Terima kasih!':'Browser ini tidak bisa menyimpan. Pakai “Unduh catatan”, ya');confetti()};",
+  "replace": "$('#save').onclick=async()=>{if(SV.preview){toast('Mode pratinjau guru: refleksi tidak dapat disimpan.');return}readRef();if(R.m<0){toast('Pilih dulu perasaanmu di nomor 1, ya');return}\n  const r=await api('refleksi',{m:R.m,c:C.map((_,i)=>!!R.c[i]),t:R.t,saved:true});if(r.ok)mark('refleksi');toast(r.ok?'💚 Refleksimu tersimpan. Terima kasih!':'Refleksi belum tersimpan. Pakai “Unduh catatan”, ya');if(r.ok)confetti()};"
+ },
+ {
+  "id": "reflection-clear",
+  "find": "armed=0;R={m:-1,c:[],t:['','','','']};store.set('ref',R);renderRef();toast('Refleksi dihapus')}",
+  "replace": "if(SV.preview){toast('Mode pratinjau guru: refleksi tidak dapat diubah.');return}armed=0;R={m:-1,c:[],t:['','','','']};api('refleksi',{m:-1,c:[false,false,false,false,false],t:['','','',''],saved:false}).then(r=>{renderRef();toast(r.ok?'Refleksi dihapus':'Refleksi belum terhapus. Coba lagi.')})}"
+ },
+ {
+  "id": "reflection-note",
+  "find": "Catatanmu tersimpan di perangkat ini.",
+  "replace": "Catatanmu tersimpan di akunmu dan dapat dibaca gurumu."
+ },
+ {
+  "id": "embed-resize",
+  "find": "renderPaths();go('beranda');\n</script>",
+  "replace": "renderPaths();go('beranda');\n(function(){\n  let last=0;\n  const send=()=>{const h=Math.max(document.body.scrollHeight,document.documentElement.scrollHeight);if(h>100&&Math.abs(h-last)>2){last=h;try{window.parent.postMessage({type:'serviam-karya-height',height:h},window.location.origin)}catch(e){}}};\n  window.addEventListener('load',send);window.addEventListener('resize',send);\n  if(typeof ResizeObserver!=='undefined')new ResizeObserver(send).observe(document.body);\n  if(typeof MutationObserver!=='undefined')new MutationObserver(()=>requestAnimationFrame(send)).observe(document.body,{childList:true,subtree:true,attributes:true});\n  setTimeout(send,80);setTimeout(send,400);\n})();\n</script>"
+ }
+]
